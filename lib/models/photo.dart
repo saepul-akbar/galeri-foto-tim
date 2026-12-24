@@ -1,4 +1,11 @@
 class Photo {
+
+  final int id;
+  final String title;
+  final String? description;
+  final String imageUrl;
+  final String imagePath;
+  final DateTime createdAt;
   int id;
   String title;
   String? description;
