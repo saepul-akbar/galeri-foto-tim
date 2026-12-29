@@ -10,16 +10,20 @@ const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
     runApp(const PesanApp(
-      'SUPABASE_URL atau SUPABASE_ANON_KEY belum diisi.\n'
-          'Jalankan dengan: flutter run --dart-define-from-file=env.json',
-    ));
+        'SUPABASE_URL atau SUPABASE_ANON_KEY belum diisi.\n'
+            'Jalankan dengan: flutter run --dart-define-from-file=env.json'));
     return;
   }
 
   // await: tunggu koneksi Supabase siap sebelum aplikasi tampil.
-  await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseAnonKey);
+  await Supabase.initialize(
+    url: supabaseUrl,
+    anonKey: supabaseAnonKey,
+  );
+
   runApp(const GaleriApp());
 }
 
@@ -31,7 +35,10 @@ class GaleriApp extends StatelessWidget {
     return MaterialApp(
       title: appTitle,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: Colors.indigo,
+        useMaterial3: true,
+      ),
       home: const HomePage(),
     );
   }
@@ -40,6 +47,7 @@ class GaleriApp extends StatelessWidget {
 /// Aplikasi kecil untuk menampilkan pesan bila konfigurasi belum lengkap.
 class PesanApp extends StatelessWidget {
   final String pesan;
+
   const PesanApp(this.pesan, {super.key});
 
   @override
@@ -50,7 +58,10 @@ class PesanApp extends StatelessWidget {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text(pesan, textAlign: TextAlign.center),
+            child: Text(
+              pesan,
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ),
