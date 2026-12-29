@@ -21,7 +21,7 @@ Future<void> main() async {
   // await: tunggu koneksi Supabase siap sebelum aplikasi tampil.
   await Supabase.initialize(
     url: supabaseUrl,
-    anonKey: supabaseAnonKey,
+    publishableKey: supabaseAnonKey,
   );
 
   runApp(const GaleriApp());
