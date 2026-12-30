@@ -1,51 +1,17 @@
-# Galeri Foto Tim
+# Galeri Foto – Kelompok <7>
 
-Aplikasi Galeri Foto merupakan proyek kelompok mata kuliah Pemrograman Berorientasi Objek (PBO) menggunakan Flutter dan Supabase.
+Aplikasi Flutter untuk mengelola foto (Studi Kasus 1, PBO DTI3019).
 
-## Anggota Kelompok
+## Anggota
 
-| Anggota                                  | Tugas |
-|------------------------------------------|---|
-| Mahasiswa A M SAEPUL AKBAR               | Setup proyek Flutter dan repository GitHub |
-| Mahasiswa B SUBEKHI ARDIANSYAH           | Setup database dan konfigurasi Supabase |
-| Mahasiswa C MUHAMMAD AT SAAL AUFA YANUAR | Form, dokumentasi, dan README |
+| Peran | NIM | Nama |
+| --- |  | --- |
+| A – Repo & Integrasi | 25090022 | M. Saepul Akbar |
+| B – Data & Halaman Galeri | 25090017 | Subekhi Ardiansyah |
+| C – Form & Dokumentasi | 25090031 | Muhammad At Saal Aufa Yanuar |
 
-## Teknologi yang Digunakan
+## Cara menjalankan
 
-- Flutter
-- Dart
-- Supabase
-- Git dan GitHub
-- Paket `supabase_flutter`
-- Paket `image_picker`
-
-## Persiapan Proyek
-
-1. Pastikan Flutter dan Android Studio sudah terpasang.
-2. Clone repository GitHub.
-3. Jalankan `flutter pub get` melalui terminal pada folder proyek.
-4. Siapkan file konfigurasi `env.json` sesuai konfigurasi Supabase yang diberikan oleh anggota kelompok.
-
-## Menjalankan Aplikasi
-
-1. Buka proyek di Android Studio.
-2. Pastikan file konfigurasi `env.json` tersedia sesuai implementasi proyek.
-3. Jalankan aplikasi melalui perangkat Android atau emulator.
-
-## Struktur Proyek
-
-```text
-lib/
-├── models/
-├── services/
-└── pages/
-
-supabase/
-└── setup.sql
-```
-
-## Catatan
-
-- File `env.json` berisi konfigurasi lokal dan tidak boleh diunggah ke repository.
-- Gunakan `env.example.json` sebagai contoh konfigurasi tanpa informasi rahasia.
-- Perubahan kode dikirim melalui branch dan Pull Request sebelum digabungkan ke branch `main`.
+1. Jalankan `flutter pub get`.
+2. Salin `env.example.json` menjadi `env.json`, lalu isi URL dan anon key Supabase.
+3. Jalankan `flutter run --dart-define-from-file=env.json`.
