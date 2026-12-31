@@ -11,13 +11,18 @@ create table if not exists public.photos (
 -- 2. Aktifkan Row Level Security (RLS)
 alter table public.photos enable row level security;
 
--- 3. Policy akses publik untuk praktikum (baca, tambah, hapus)
+-- 3. Policy akses publik untuk praktikum (baca, tambah, ubah, hapus)
 create policy "Public read photos"
   on public.photos for select
   using (true);
 
 create policy "Public insert photos"
   on public.photos for insert
+  with check (true);
+
+create policy "Public update photos"
+  on public.photos for update
+  using (true)
   with check (true);
 
 create policy "Public delete photos"
