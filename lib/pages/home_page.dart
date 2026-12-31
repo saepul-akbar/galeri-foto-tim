@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import '../app_info.dart';
 import '../models/photo.dart';
-import '../services/photo_service.dart';
+import '../services/services.dart';
+import 'detail_photo_page.dart';
+import 'form_photo_page.dart';
 
 class HomePage extends StatefulWidget {
-  final PhotoService photoService;
-
-  const HomePage({
-    super.key,
-    required this.photoService,
-  });
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -17,7 +14,14 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _searchController = TextEditingController();
+  late final Stream<List<Photo>> _photosStream;
   String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _photosStream = photoService.streamPhotos();
+  }
 
   @override
   void dispose() {
@@ -45,7 +49,7 @@ class _HomePageState extends State<HomePage> {
     );
 
     if (confirm == true) {
-      await widget.photoService.deletePhoto(photo);
+      await photoService.deletePhoto(photo);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Foto berhasil dihapus')),
@@ -58,6 +62,14 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text(appTitle)),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const FormPhotoPage()),
+        ),
+        tooltip: 'Tambah Foto',
+        child: const Icon(Icons.add),
+      ),
       body: Column(
         children: [
           Padding(
@@ -86,7 +98,7 @@ class _HomePageState extends State<HomePage> {
           ),
           Expanded(
             child: StreamBuilder<List<Photo>>(
-              stream: widget.photoService.streamPhotos(),
+              stream: _photosStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -127,44 +139,52 @@ class _HomePageState extends State<HomePage> {
                     final photo = photos[index];
                     return Card(
                       clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(
-                            child: Image.network(
-                              photo.imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) =>
-                              const Icon(Icons.broken_image, size: 48),
-                            ),
+                      child: InkWell(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => DetailPhotoPage(photo: photo),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: Image.network(
+                                photo.imageUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) =>
+                                const Icon(Icons.broken_image, size: 48),
+                              ),
                             ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    photo.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      photo.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                IconButton(
-                                  icon: const Icon(Icons.delete_outline),
-                                  color: Colors.red,
-                                  tooltip: 'Hapus',
-                                  onPressed: () => _confirmDelete(photo),
-                                ),
-                              ],
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_outline),
+                                    color: Colors.red,
+                                    tooltip: 'Hapus',
+                                    onPressed: () => _confirmDelete(photo),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   },

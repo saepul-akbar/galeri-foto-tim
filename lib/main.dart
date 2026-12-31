@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app_info.dart';
 import 'pages/home_page.dart';
-import 'services/photo_service.dart';
 
 // Nilai dibaca dari env.json saat menjalankan:
 // flutter run --dart-define-from-file=env.json
@@ -40,7 +39,7 @@ class GaleriApp extends StatelessWidget {
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
       ),
-      home: HomePage(photoService: PhotoService()),
+      home: const HomePage(),
     );
   }
 }
