@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/photo.dart';
-// import 'form_photo_page.dart';
+import 'form_photo_page.dart';
 
 class DetailPhotoPage extends StatelessWidget {
   final Photo photo;
@@ -27,13 +27,12 @@ class DetailPhotoPage extends StatelessWidget {
 
             // pushReplacement: setelah form disimpan,
             // pengguna kembali ke halaman utama yang datanya sudah diperbarui.
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Fitur edit tersedia setelah FormPhotoPage digabung'),
-                ),
-              );
-            },
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (_) => FormPhotoPage(photo: photo),
+              ),
+            ),
           ),
         ],
       ),

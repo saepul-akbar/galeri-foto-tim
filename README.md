@@ -10,6 +10,11 @@ Aplikasi Flutter untuk mengelola foto (Studi Kasus 1, PBO DTI3019).
 | B – Data & Halaman Galeri | 25090017 | Subekhi Ardiansyah |
 | C – Form & Dokumentasi | 25090031 | Muhammad At Saal Aufa Yanuar |
 
+## Setup Supabase
+
+1. Buat bucket Storage bernama `photos` dan pastikan opsi **Public** diaktifkan.
+2. Jalankan skrip [`supabase/setup.sql`](supabase/setup.sql) di SQL Editor Supabase (termasuk policy `select`, `insert`, `update`, dan `delete`).
+
 ## Cara menjalankan
 
 1. Jalankan `flutter pub get`.
